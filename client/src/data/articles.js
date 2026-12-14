@@ -6,6 +6,393 @@
 // Only publish facts checked on the official sites (upsc.gov.in, kpsc.kar.nic.in, ksp.karnataka.gov.in).
 
 export const ARTICLES = [
+  // ---- Current affairs from PIB (Press Information Bureau) releases, December 2026 ----
+  {
+    slug: 'delimitation-and-womens-reservation-107th-amendment-2026',
+    title: 'Delimitation and women\'s reservation: the 107th Constitutional Amendment explained',
+    description: 'What the Constitution (107th Amendment) Act, 2026 and the Delimitation (Second) Act, 2026 change: 50% more seats, one-third for women, and what it means for UPSC and KAS Polity.',
+    category: 'Current affairs',
+    exam: 'UPSC',
+    date: '2026-12-13',
+    body: `
+In December 2026 Parliament passed a three-Act package that gives **immediate effect to one-third reservation for women** in the Lok Sabha and the State Legislative Assemblies. This is one of the most important Polity topics of the year for both UPSC and KPSC aspirants. The summary below is based on the PIB backgrounder of 12 December 2026.
+
+## The three Acts
+
+- **Constitution (One Hundred and Seventh Amendment) Act, 2026**: enlarges the Lok Sabha and State Assemblies and provides the women's reservation.
+- **Delimitation (Second) Act, 2026**: sets up the process to redraw constituencies.
+- **Union Territories Laws (Amendment) Second Act, 2026**: applies the changes to Union Territories with legislatures.
+
+## Timeline to remember
+
+- Bills introduced in the Lok Sabha: **30 November 2026** (the amendment was introduced as the Constitution (132nd Amendment) Bill).
+- Passed by the Lok Sabha on **1 December** and the Rajya Sabha on **3 December 2026**.
+- Ratified by at least half of the State Legislatures (needed because it affects representation of States).
+- Presidential assent: **12 December 2026**.
+
+## Key provisions
+
+- **50% increase in seats** in each State and UT, over and above the existing number, at the first delimitation after the Act.
+- **One-third of seats reserved for women**, including within seats reserved for SCs and STs, for **fifteen years** from the commencement of the 2023 Act; Parliament can extend it by law.
+- Lok Sabha: **up to 815 members from States and up to 35 from UTs**. Example given by PIB: Odisha's 21 seats rise to 32.
+- A **Delimitation Commission chaired by a serving or retired Supreme Court judge** redraws constituencies using the latest census figures available when the Act commences. The new boundaries stay frozen **until 2051**.
+- Each State's **share of Lok Sabha seats stays linked to the 1971 Census**, so the balance between States does not change.
+- **Jammu and Kashmir** joins Delhi and Puducherry in the electoral college for the President's election.
+
+## Why a new amendment after 2023?
+
+The **Nari Shakti Vandan Adhiniyam (106th Amendment), 2023** reserved one-third of seats for women, but it could work only after a delimitation based on the first census after 2026. The 2023 Act was notified on 16 April 2026, and the next Census has 1 March 2027 as its reference date. The 2026 package removes the wait for a future census.
+
+## How to use this in the exam
+
+- **Prelims:** amendment number, ratification by States (Article 368(2) proviso), 1971 Census freeze, 2051, the Delimitation Commission's chair.
+- **Mains GS-II:** federalism and the North-South representation debate, women's political participation, the role of the Delimitation Commission (its orders cannot be questioned in court).
+- **KAS:** what it means for the Karnataka Assembly (224 seats today) and Karnataka's Lok Sabha share.
+
+Source: [PIB Backgrounder, Delimitation and Women Reservation, 12 Dec 2026](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348833). Always read the official text for exact figures.
+
+Want to build Polity the right way, from the Constitution to current affairs? [Talk to a mentor about our UPSC course](/ias-coaching-in-mysuru).
+`,
+  },
+  {
+    slug: 'india-high-human-development-hdi-2026',
+    title: 'India enters the "High Human Development" category: HDI 0.700 explained',
+    description: 'UNDP Human Development Report 2026 places India in the high human development category for the first time. Key numbers for UPSC and KAS Economy and Social issues.',
+    category: 'Current affairs',
+    exam: 'UPSC',
+    date: '2026-12-03',
+    body: `
+The **UNDP Human Development Report 2026**, released on **1 December 2026**, places India in the **high human development** category for the first time, with an **HDI value of 0.700 for 2025**. The figures below are from the PIB backgrounder of 2 December 2026.
+
+## Numbers to note
+
+- HDI rose from **0.436 in 1990 to 0.700 in 2025**, an increase of **60.6%**.
+- India's HDI over time: 0.436 (1990), 0.505 (2000), 0.589 (2010), 0.652 (2020), 0.700 (2025).
+- Average annual HDI growth 1990-2025: **1.36%** for India against **0.66%** for the world.
+- **Life expectancy** at birth: 69.3 years (2015) to **72.5 years (2025)**.
+- A child entering school today can expect **13 years of schooling**.
+- Per capita CO2 emissions: **2.2 tonnes**, against a global average of 4.5 tonnes.
+- Report title: *Thriving Together: Advancing Human Development on a Shared Path for People and Nature*.
+
+## What the HDI measures (a Prelims favourite)
+
+The HDI is a composite index of three dimensions measured with four indicators:
+
+- **Long and healthy life:** life expectancy at birth.
+- **Knowledge:** expected years of schooling (children) and mean years of schooling (adults).
+- **Decent standard of living:** Gross National Income (GNI) per capita (PPP).
+
+Categories: low (below 0.550), medium (0.550-0.699), **high (0.700-0.799)**, very high (0.800 and above).
+
+## How to write about it in Mains
+
+- **GS-II / GS-III:** link the rise to schemes in health (Ayushman Bharat, National Health Mission, POSHAN Abhiyaan), education and financial inclusion.
+- Balance the answer: mention gaps the HDI does not capture well, such as inequality (the inequality-adjusted HDI), gender gaps and regional differences between States.
+- **Essay:** a useful example for topics on development, welfare and growth.
+
+## For KAS aspirants
+
+Karnataka publishes its own Human Development Reports at the district level. Pair this national story with Karnataka's district disparities (for example, the Kalyana Karnataka region) for State-specific answers.
+
+Source: [PIB Backgrounder, India Enters the High Human Development Category, 2 Dec 2026](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2344817).
+
+Need help turning news into Mains answers? [Ask about our weekly answer writing](/ias-coaching-in-mysuru).
+`,
+  },
+  {
+    slug: 'bbnj-high-seas-treaty-india-ratification',
+    title: 'India ratifies the BBNJ "High Seas Treaty": what aspirants should know',
+    description: 'The Union Cabinet approved India\'s ratification of the BBNJ Agreement under UNCLOS on 10 December 2026. Its four pillars, key dates and exam angles for Environment and IR.',
+    category: 'Current affairs',
+    exam: 'UPSC',
+    date: '2026-12-11',
+    body: `
+On **10 December 2026** the Union Cabinet approved India's ratification of the **BBNJ Agreement** (Biodiversity Beyond National Jurisdiction), popularly called the **High Seas Treaty**. It is a high-value topic for Environment (GS-III) and International Relations (GS-II).
+
+## The basics
+
+- Full name: Agreement under the **United Nations Convention on the Law of the Sea (UNCLOS)** on the Conservation and Sustainable Use of Marine Biological Diversity of Areas beyond National Jurisdiction.
+- **"Areas beyond national jurisdiction"** means the ocean beyond a country's **200 nautical mile Exclusive Economic Zone**. These high seas cover nearly **65% of the global ocean**.
+- It is the **third implementing agreement under UNCLOS**. The other two: the **1994 Part XI Agreement** (international seabed) and the **1995 UN Fish Stocks Agreement**. India is a party to all of them.
+
+## Four key areas of the treaty
+
+1. **Marine genetic resources**, with fair and equitable sharing of benefits (including digital sequence information).
+2. **Area-based management tools**, including **marine protected areas** on the high seas.
+3. **Environmental impact assessments** for activities on the high seas.
+4. **Capacity building and transfer of marine technology**.
+
+It follows the **precautionary principle**, uses the best available science and recognises **traditional knowledge**.
+
+## Dates to remember
+
+- India signed the agreement in **September 2024**.
+- The treaty **entered into force on 17 January 2026**, 120 days after the 60th ratification.
+- **COP-1** is scheduled at UN Headquarters, New York, **11-22 January 2027**.
+
+## Why it matters for India
+
+- A seat at the table in making global rules for the high seas.
+- Access to marine genetic resources, sequence data and scientific information through the treaty's **Clearing House Mechanism**.
+- Supports **SDG 14 (Life Below Water)** and India's Deep Ocean Mission and blue economy goals.
+
+## Likely questions
+
+- Prelims: "Consider the following about the BBNJ Agreement..." (UNCLOS link, 200 nm, entry into force, 60 ratifications).
+- Mains: "The high seas are a global commons. Discuss the significance of the BBNJ Agreement for India."
+
+Source: [PIB, Ministry of Earth Sciences, 10 Dec 2026](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2347874).
+
+Environment and IR need regular revision with the news. [Talk to us about our current affairs classes](/ias-coaching-in-mysuru).
+`,
+  },
+  {
+    slug: 'sagarmala-2-0-scheme-explained',
+    title: 'Sagarmala 2.0 explained: outlay, five pillars and key port facts',
+    description: 'Cabinet approved Sagarmala 2.0 (Rs 8,872.85 crore, FY 2026-27 to 2035-36) on 9 December 2026. Pillars, numbers and how to use them in GS-III answers.',
+    category: 'Current affairs',
+    exam: 'UPSC',
+    date: '2026-12-10',
+    body: `
+On **9 December 2026** the Union Cabinet approved **Sagarmala 2.0**, the next phase of India's port-led development programme. Here is what to note for GS-III (Infrastructure, Economy) and Karnataka-specific answers.
+
+## Sagarmala 2.0 at a glance
+
+- **Central sector scheme** with an outlay of **Rs 8,872.85 crore**.
+- Runs for **ten years: FY 2026-27 to FY 2035-36**.
+- Supports State Governments, Union Territories, Major Ports and other Government agencies.
+- Designed after an independent evaluation by the **National Productivity Council (NPC)**.
+
+## What changed from the first phase
+
+- **Merged pillar:** "Coastal Community Development" and "Coastal Shipping" are now one pillar.
+- **New pillar: Island Development**, for the Andaman & Nicobar Islands and Lakshadweep.
+- **Renamed pillar:** "Port-led Industrialisation" is now **"Port-led Development"**, focused on industrial clusters and port economic regions near Major Ports.
+
+## Background facts (useful in any maritime answer)
+
+- Coastline of about **11,099 km**; about **14,000 km** of navigable inland waterways.
+- Nearly **95% of India's trade by volume** and about **70% by value** moves by sea.
+- **12 Major Ports** (Centre) and over **217 non-major ports** (States).
+- The Sagarmala Programme was launched in **March 2015**. Port capacity nearly doubled from **1,400 MMTPA (2014) to 2,762 MMTPA (2025)**.
+- Average ship **turnaround time** fell from **96 hours (2014) to 49.5 hours (2025)**.
+- **9 Indian ports** are among the world's top 100.
+
+## Karnataka angle (KAS)
+
+Karnataka has one Major Port, **New Mangalore Port**, and several minor ports such as Karwar. Coastal shipping, fishing harbours and coastal community development are directly relevant to the Karnataka coast.
+
+## Using it in Mains
+
+Combine Sagarmala with **PM Gati Shakti**, the **National Logistics Policy** and inland waterways for a strong answer on logistics costs and export competitiveness.
+
+Source: [PIB Backgrounder, Sagarmala 2.0, 10 Dec 2026](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2347867).
+
+Preparing for KAS or UPSC in Mysuru? [Get a free call back from a mentor](/kas-coaching-in-mysuru).
+`,
+  },
+  {
+    slug: 'current-affairs-december-2026-week-1',
+    title: 'Current affairs for UPSC and KAS: early December 2026 roundup',
+    description: 'Short exam notes from PIB: Project Cheetah reaches 66 cheetahs, Panchayat Advancement Index 3.0, and other governance and environment updates from early December 2026.',
+    category: 'Current affairs',
+    exam: 'KAS',
+    date: '2026-12-05',
+    body: `
+Short, exam-ready notes from Press Information Bureau releases in the first week of December 2026. Read them, then add one line to your own notes under the right GS paper.
+
+## 1. Project Cheetah: four years, 66 cheetahs (Environment)
+
+- A national workshop on **International Cheetah Day (4 December) 2026** marked **four years of Project Cheetah**, which began in **September 2022**.
+- The population has reached **66 cheetahs**, and the project is described as moving towards **stabilisation**.
+- India's **cub survival rate of 69%** was described as the best among cheetah reintroduction projects worldwide.
+- Partner countries: **Namibia, Botswana and South Africa**. Link it to the **International Big Cat Alliance**.
+- Exam angle: habitat and landscape-level conservation, community participation (Cheetah Mitras), and the debate on reintroduction.
+
+Source: [PIB, MoEFCC, 4 Dec 2026](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345795)
+
+## 2. Panchayat Advancement Index (PAI) 3.0 (Polity, Governance)
+
+- The Ministry of Panchayati Raj launched **PAI 3.0 for FY 2025-26** on 4 December 2026.
+- PAI scores Gram Panchayats across **nine Local Sustainable Development Goals (LSDGs)** and helps them prepare better **Gram Panchayat Development Plans (GPDPs)**.
+- Also released: a revamped multilingual portal, an SOP, a metadata book on local indicators and a handbook, "How to Know Your PAI Scores".
+- Exam angle: localising the SDGs, data-driven planning, 73rd Amendment and fiscal decentralisation. **KAS aspirants:** connect it to the Karnataka Gram Swaraj and Panchayat Raj Act, 1993.
+
+Source: [PIB, Ministry of Panchayati Raj, 4 Dec 2026](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345856)
+
+## 3. Other items to glance at
+
+- Cabinet approved the **Minimum Support Price for Copra for the 2027 season** (9 Dec): link to MSP and coconut growers in Karnataka and Kerala.
+- Cabinet approved a **National Policy for Heritage Public-Private Partnerships** (9 Dec): useful for Art and Culture and tourism answers.
+- The **UNDP HDR 2026** placed India in the high human development category: see our [HDI explainer](/articles/india-high-human-development-hdi-2026).
+
+## How to revise current affairs without drowning
+
+Keep one notebook (or file) per GS paper. For each item write: **what happened, the key number, the static link** (Article, Act or concept) and **one line of analysis**. Revise it every Sunday.
+
+Want a mentor to check your notes and answers? [Get a call back](/kas-coaching-in-mysuru).
+`,
+  },
+  // ---- Study tips and guides ----
+  {
+    slug: 'how-to-use-pib-for-upsc-kas-current-affairs',
+    title: 'How to use PIB for UPSC and KAS current affairs (a simple daily method)',
+    description: 'The Press Information Bureau is the Government\'s own news source. How to read PIB in 20 minutes a day, what to skip, and how to turn releases into Prelims and Mains notes.',
+    category: 'Strategy',
+    exam: 'UPSC',
+    date: '2026-12-14',
+    body: `
+Many toppers use the **Press Information Bureau (PIB)** at [pib.gov.in](https://pib.gov.in) as a second source after the newspaper. PIB publishes the Government of India's official press releases: Cabinet decisions, new schemes, reports, international agreements and backgrounders. Because it is the primary source, the facts and numbers are exact.
+
+## Why PIB is useful
+
+- **Exact facts:** scheme names, outlays, dates and targets, straight from the ministry.
+- **Backgrounders:** PIB "Backgrounder" and "Explainer" pieces give the full story of a scheme or law in one page, ideal for Mains.
+- **Free and daily:** no subscription needed, and available in English, Hindi and other languages.
+
+## A 20-minute daily routine
+
+1. Open **All Releases** and pick the day.
+2. Read only these first: **Cabinet decisions, PIB Backgrounders, Environment, Science and Technology, External Affairs, Finance, Rural Development, Panchayati Raj, and reports from NITI Aayog**.
+3. Skip routine items: ceremonies, visits with no outcome, seizure reports, event announcements.
+4. For each useful release, write **four lines**: what, key numbers, static link (Article/Act/concept), and one analytical point.
+5. Tag each note with the GS paper (GS-I to GS-IV) and, for KAS, mark items that touch Karnataka.
+
+## Common mistakes
+
+- **Copying the whole release.** Notes should be short; the release is always available online.
+- **Ignoring the static part.** A Cabinet decision on MSP is a chance to revise how MSP is fixed (CACP).
+- **Reading PIB only before the exam.** Ten minutes daily beats ten hours in the last month.
+
+## A worked example
+
+From the [Sagarmala 2.0 backgrounder](/articles/sagarmala-2-0-scheme-explained): *What:* Sagarmala 2.0 approved. *Numbers:* Rs 8,872.85 crore, FY27-FY36, new Island Development pillar. *Static link:* blue economy, ports (Centre vs States). *Analysis:* lower logistics costs help exports.
+
+Our classes include daily current affairs built from the newspaper and PIB, for both UPSC and KAS. [Talk to a mentor](/ias-coaching-in-mysuru).
+`,
+  },
+  {
+    slug: 'upsc-mains-answer-writing-tips',
+    title: 'UPSC Mains answer writing: 10 practical tips that improve scores',
+    description: 'How to structure a 150 or 250-word Mains answer, use diagrams and examples, and practise every day. Simple tips for UPSC and KPSC KAS Mains.',
+    category: 'Strategy',
+    exam: 'UPSC',
+    date: '2026-12-12',
+    body: `
+Knowing the syllabus is half the job. The other half is writing what you know, clearly, in the time allowed. These tips work for both **UPSC CSE Mains** and **KPSC KAS Mains**.
+
+## Structure every answer
+
+1. **Read the directive word.** "Discuss", "Critically examine", "Analyse" and "Comment" each want something different. "Critically examine" needs both sides and a conclusion.
+2. **Introduction in two lines.** A definition, a fact, a recent example or a constitutional reference.
+3. **Body in points or short paragraphs** with subheadings. Examiners skim; make it easy for them.
+4. **Conclusion that looks forward:** a way out, a balanced view, or a link to a goal (SDGs, constitutional values).
+
+## Add value
+
+5. **Use data and examples:** a number from a government report or PIB release lifts an ordinary answer. See our [current affairs notes](/articles).
+6. **Draw simple diagrams:** a flowchart, a map of India, or a small table often saves 40 words.
+7. **Quote the source:** an Article of the Constitution, a Supreme Court judgment, a committee (for example, the Second ARC), a report.
+
+## Practise the right way
+
+8. **Write daily.** Two or three answers a day, timed: about 7 minutes for 150 words, 11 minutes for 250 words.
+9. **Get feedback.** Writing without evaluation repeats the same mistakes. Ask a mentor to mark your answers.
+10. **Rewrite your weakest answers.** Rewriting after feedback is where most improvement happens.
+
+## For KAS aspirants
+
+KAS Mains rewards Karnataka-specific examples: State schemes, the Karnataka Budget and Economic Survey, and local issues. Keep a separate notebook of Karnataka examples for each GS paper.
+
+At Saaraswath, every student gets **weekly answer writing with line-by-line feedback**. [Ask about the next batch](/ias-coaching-in-mysuru).
+`,
+  },
+  {
+    slug: 'daily-timetable-for-upsc-kas-preparation',
+    title: 'A realistic daily timetable for UPSC and KAS preparation (students and working aspirants)',
+    description: 'Sample daily study plans for full-time aspirants, degree students and working professionals preparing for UPSC or KPSC KAS, with tips to stay consistent.',
+    category: 'Strategy',
+    exam: 'Foundation',
+    date: '2026-12-08',
+    body: `
+There is no single "perfect" timetable. The best one is the plan you can follow every day for months. Here are three simple templates. Adjust them to your energy and commitments.
+
+## 1. Full-time aspirant (8 to 9 hours)
+
+- **Morning (2.5 hours):** newspaper and current affairs notes (1 hour), then one static subject.
+- **Late morning (2.5 hours):** main subject of the day (for example, Polity or Economy).
+- **Afternoon (2 hours):** second subject or optional.
+- **Evening (1.5 hours):** answer writing (2-3 answers) and a short Prelims MCQ practice.
+- **Night (30 minutes):** quick revision of the day.
+
+## 2. Degree student (3 to 4 hours)
+
+- **Morning (1 hour):** newspaper reading before college.
+- **Evening (2 to 3 hours):** NCERTs, one subject at a time, and the college syllabus where it overlaps (history, economics, political science).
+- **Weekends:** revision and one test. Our [Degree + IAS/KAS foundation](/upsc-foundation-course-for-degree-students) is built around this rhythm.
+
+## 3. Working professional (3 hours on weekdays)
+
+- **Early morning (1.5 hours):** static subjects, when the mind is fresh.
+- **Commute or lunch (30 minutes):** current affairs on the phone.
+- **Night (1 hour):** answer writing or MCQs.
+- **Weekends (6 to 8 hours a day):** cover the week's backlog and take a full test.
+
+## Tips that keep you going
+
+- **Plan the week, not just the day.** Fix which subjects you will finish by Sunday.
+- **Revise on a cycle:** day 1, day 7 and day 30 after you first study a topic.
+- **Track hours honestly** for two weeks to see where time goes.
+- **Sleep 7 hours.** Memory and focus depend on it.
+- **Talk to a mentor** when you are stuck for more than a week.
+
+Not sure how to plan with your college or job? [Get a free call with a mentor](/ias-coaching-in-mysuru).
+`,
+  },
+  {
+    slug: 'how-to-read-newspaper-for-upsc-kas',
+    title: 'How to read the newspaper for UPSC and KAS in under an hour',
+    description: 'What to read, what to skip and how to make notes from The Hindu or Indian Express (and a Kannada daily for KAS), linked to the GS syllabus.',
+    category: 'Strategy',
+    exam: 'KAS',
+    date: '2026-12-06',
+    body: `
+The newspaper is the backbone of current affairs. Most beginners spend two or three hours on it and remember little. Here is a simple way to finish in under an hour.
+
+## Choose your papers
+
+- **One national English daily**, such as The Hindu or The Indian Express.
+- **For KAS:** add one **Kannada daily** for State news, schemes and the Karnataka Budget. Prajavani and Vijaya Karnataka are commonly used.
+- Use **PIB** for official facts. See [how to use PIB](/articles/how-to-use-pib-for-upsc-kas-current-affairs).
+
+## What to read
+
+- **National:** government schemes, Parliament, Supreme Court judgments, constitutional bodies.
+- **International:** India's relations, summits, treaties (for example, the [BBNJ High Seas Treaty](/articles/bbnj-high-seas-treaty-india-ratification)).
+- **Economy:** RBI policy, budget, inflation, growth, trade.
+- **Science, Environment:** space missions, climate, biodiversity, health.
+- **Editorials:** one or two a day, for the arguments and vocabulary you will use in Mains and the Essay.
+
+## What to skip
+
+Political statements and party news, crime, celebrity news, sports scores (except major events), and long opinion pieces with no new facts.
+
+## How to make notes
+
+- Write **by GS paper**, not by date.
+- Keep each note to **3 to 5 lines**: the issue, a key fact, the static link, and one line of analysis.
+- Once a week, revise and cut notes that turned out to be unimportant.
+
+## A one-hour split
+
+- 10 minutes: front page and national pages.
+- 15 minutes: economy, science and international pages.
+- 20 minutes: one or two editorials.
+- 15 minutes: notes.
+
+Our daily current affairs classes walk you through the newspaper in Kannada and English. [Talk to us](/kas-coaching-in-mysuru).
+`,
+  },
   {
     slug: 'kpsc-kas-2026-update',
     title: 'KPSC KAS 2026: Prelims held, what to do before the Mains',
