@@ -258,6 +258,17 @@ study-centre visit (day + morning/evening) + 3-tap path chooser quiz. NOT: demo 
   (2.5 visible); founder photo round 124px, text centred; tighter feature / download / visit / cta cards; section padding 44px.
   Home on phones 13.6k -> 12.1k px tall. Desktop unchanged.
 
+## Phase 7 LIVE (2026-12-14, commits 1f408e9 site, cdb20fd Code.gs). Verified live: new home, quiz, navy results, Pooja line.
+**Leads sheet: PAUSED at Google authorization (user: "we will do that later").** Until done, forms still open WhatsApp prefilled.
+- Sheet "Saaraswath Leads" (saaraswath.mysore@gmail.com): https://docs.google.com/spreadsheets/d/12THLuyZIxDy5n88eADXF1bToTbKPZSEeWaA4JbCmSos/edit
+- Apps Script project "Saaraswath Leads" (bound to it), new Code.gs pasted + saved (Type column: Seat application / Visit booking /
+  Free download / Enquiry; HTML alert with Call + WhatsApp buttons; `dailySummary` at 20:00 IST via `setupDailySummary`).
+- Blocker: running `setup` needs the owner's Google consent; Google sends an "Is it you?" prompt to the CLIENT's phone, so do it
+  when the client is present. Steps left: (1) Run `setup` -> Review permissions -> account -> Advanced -> Go to Saaraswath Leads ->
+  Allow (USER clicks); (2) Run `setupDailySummary`; (3) Deploy > New deployment > Web app, Execute as Me, Access Anyone (USER clicks
+  Deploy/Authorize); (4) put the /exec URL in constants.js `LEAD_URL` fallback, build, push; (5) test one lead (sheet row + alert
+  mail), delete the test row with the user's OK.
+
 ## Older phase 2 notes
 - Inner pages (UPSC, KAS, About, Courses, Faculty, Achievements, Gallery, Admissions) still use the older dark-hero inline-style design; restyle to site.css.
 - /study-materials page (unlinked now) lists "official question papers" that all download the brochure, with made-up download counts: fix or remove.
