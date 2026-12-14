@@ -73,6 +73,27 @@
   .trow.in .tcir { animation: none; }
   .tcir:hover .tcir-ph { transform: none; }
 }
+/* Endless gliding rows (LoopRow): no snapping, both edges faded, arrows always on */
+.loop { --fl: 28px; --fr: 28px; }
+.loop-list { scroll-snap-type: none !important; scroll-behavior: auto; }
+.loop-list > li { scroll-snap-align: none; }
+.tcir-tag { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--gold-ink, #8a6100);
+  background: var(--gold-soft, #fdf3da); border-radius: 99px; padding: 2px 8px; margin: -4px 0 6px; }
+.tcir-tag.lead { color: #fff; background: var(--navy); }
+.rstrip { list-style: none; margin: 0; }
+.rloop { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; padding: 6px 2px 14px; cursor: grab;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent); }
+.rloop::-webkit-scrollbar { display: none; }
+.rloop.dragging { cursor: grabbing; user-select: none; }
+.rloop .rcard { flex: 0 0 170px; }
+.rloop .rcard img { pointer-events: none; }
+.rwrap .trow-nav { top: 38%; }
+@media (min-width: 860px) {
+  .loop { --fl: 56px; --fr: 56px; }
+  .rloop { gap: 20px; }
+  .rloop .rcard { flex-basis: 210px; }
+}
 
 /* Home "Inside the academy": small follow buttons under the gallery */
 .home-follow { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 26px; }
@@ -142,7 +163,7 @@
 .rcard { margin: 0; scroll-snap-align: start; background: #fff; border-radius: 18px; padding: 7px 7px 12px; border: 1px solid var(--line);
   box-shadow: 0 2px 6px rgba(16, 38, 79, .06), 0 14px 30px rgba(16, 38, 79, .1); }
 .rcard img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 13px; background: #eef2f8; }
-.rcard figcaption { padding: 10px 6px 0; text-align: center; line-height: 1.3; }
+.rcard .rcap { padding: 10px 6px 0; text-align: center; line-height: 1.3; }
 .rcard b { display: block; color: var(--navy); font-size: 15px; }
 .rcard span { display: block; color: var(--gold-ink); font-weight: 700; font-size: 12.5px; margin-top: 3px; }
 .rcard small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
@@ -401,3 +422,38 @@
 .fac:not(.fac-lead) img { width: 92px; height: 92px; border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--gold-2), 0 10px 22px rgba(16, 38, 79, .14); margin: 5px 4px 0 5px; }
 .fac .h3 { font-family: var(--font-display); font-weight: 600; font-size: 19px; line-height: 1.25; color: var(--navy); }
 .fac .spec { color: var(--accent-ink); }
+
+/* Social icons: always a centred square, never shifted by the tap-area padding rules */
+.soc a, .info-row .soc a { padding: 0; margin: 0; display: grid; place-items: center; line-height: 0; }
+.soc a svg { display: block; }
+.follow { text-align: center; padding: 18px 0 4px; }
+.follow b { display: block; color: var(--navy); margin-bottom: 10px; }
+.follow .soc { justify-content: center; }
+@media (max-width: 899px) { .ftr .soc { justify-content: center; } .ftr-grid > div:first-child { text-align: center; } .ftr-grid > div:first-child .brand { justify-content: center; } }
+.fac-sub { margin: 40px 0 4px; text-align: center; font-family: var(--font-display); font-weight: 600; font-size: 24px; color: var(--navy); }
+.fac-sub-p { text-align: center; color: var(--muted); margin: 0 0 16px; }
+
+/* Hero: "Mentorship by ... and team" chip */
+.mby { display: inline-flex; align-items: center; gap: 10px; margin: 4px 0 14px; padding: 5px 16px 5px 5px; border-radius: 99px;
+  background: #fff; border: 1px solid #ecdcae; box-shadow: 0 6px 18px rgba(16, 38, 79, .08); color: var(--navy); font-size: 15px; line-height: 1.25; }
+.mby img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); flex: none; }
+.mby b { font-weight: 800; }
+
+/* Bigger header logo + name */
+.hdr .brand img, .drawer .brand img { width: 58px; height: 58px; }
+.hdr .brand b { font-size: 23px; }
+.hdr .brand small { font-size: 11.5px; }
+@media (max-width: 420px) { .hdr .brand img { width: 50px; height: 50px; } .hdr .brand b { font-size: 20px; } .hdr .brand small { font-size: 10px; letter-spacing: .08em; } }
+
+/* Floating "back to home" button on course landing pages */
+.home-fab { position: fixed; left: 16px; bottom: 84px; z-index: 60; display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 16px 0 12px;
+  border-radius: 99px; background: var(--navy); color: #fff; font-weight: 700; font-size: 14.5px; box-shadow: 0 10px 26px rgba(16, 38, 79, .3);
+  transition: transform .2s ease, background .2s ease; }
+.home-fab:hover { background: var(--navy-2, #1b3a6b); transform: translateY(-2px); color: #fff; }
+.home-fab:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+@media (min-width: 960px) { .home-fab { bottom: 24px; } }
+.hdr .brand { flex: none; }
+.hdr .brand small { white-space: nowrap; }
+@media (max-width: 1340px) { .hdr-cta .b-line { display: none; } .nav a { padding: 8px 8px; } }
+.rstrip.rloop { display: flex; overflow-x: auto; grid-template-columns: none; }
+.tcir-tag { white-space: nowrap; text-transform: none; letter-spacing: .01em; font-size: 11px; margin: 7px 0 0; padding: 3px 9px; }

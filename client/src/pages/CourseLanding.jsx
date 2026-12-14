@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import {
   CheckCircle2, Phone, Sun, Moon, CalendarDays, MapPin, ArrowRight, BookOpen, Landmark, Calculator, PenLine, Newspaper,
   Compass, Mic, Languages, ClipboardCheck, Brain, Timer, Dumbbell, ScrollText, Library, Lightbulb, MessagesSquare,
-  UserCheck, Presentation, RefreshCw, Feather, Target, Users, Info,
+  UserCheck, Presentation, RefreshCw, Feather, Target, Users, Info, ArrowLeft,
 } from 'lucide-react';
 import { PageLayout } from '../components/layout/PageLayout';
 import { SEO, faqLd, courseLd } from '../components/common/SEO';
@@ -70,6 +70,7 @@ export const CourseLanding = ({ slug }) => {
         image={OG[l.exam]}
         preload={HERO_PHOTO[l.exam].k}
       />
+      <Link className="home-fab" to="/" aria-label="Back to the home page"><ArrowLeft size={18} /> Home</Link>
       <StickyCta label={l.seoTitle.split(' | ')[0]} course={course} form={l.exam} />
 
       <section className="hero hero-lp">

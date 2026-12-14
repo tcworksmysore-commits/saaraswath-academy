@@ -39,13 +39,17 @@ export const Home = () => (
     />
 
     {/* Hero with the enquiry form above the fold */}
-    <section className="hero hero-lp">
+    <section className="hero hero-lp" id="top">
       <span className="blob b1" aria-hidden="true" /><span className="blob b2" aria-hidden="true" />
       <div className="wrap hg hg-lp">
         <div className="hg-intro rise">
           <span className="pill"><i /> Admissions open · New batches in Mysuru</span>
           <h1>IAS &amp; KAS coaching in Mysuru, <em>with a mentor who knows you.</em></h1>
           <p className="kn">ನಿಮ್ಮ ಐಎಎಸ್ / ಕೆಎಎಸ್ ಕನಸಿಗೆ ಸರಿಯಾದ ಮಾರ್ಗದರ್ಶನ</p>
+          <p className="mby">
+            <img src={ACADEMY_INFO.founderPhoto.replace('/images/founder/dr-vasanth-kumar.webp', '/images/web/founder-360.webp')} alt="" width="44" height="44" />
+            <span>Mentorship by <b>{ACADEMY_INFO.founder}</b> and team</span>
+          </p>
           <p className="lead">UPSC, KPSC KAS and PSI coaching with personal mentorship by {ACADEMY_INFO.founder}, weekly answer evaluation and bilingual classes.</p>
           <HeroCtaM />
         </div>
@@ -88,7 +92,7 @@ export const Home = () => (
           <h2>Our students in service</h2>
           <p>Selections from Saaraswath classrooms in Mysuru.</p>
         </div>
-        <ResultsStrip items={INITIAL_ACHIEVERS} />
+        <ResultsStrip items={INITIAL_ACHIEVERS} loop />
         <MoreLink to="/achievements">See all results</MoreLink>
       </div>
     </section>

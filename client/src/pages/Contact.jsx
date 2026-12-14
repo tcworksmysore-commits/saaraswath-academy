@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, Mail, MapPin, Clock } from 'lucide-react';
+import { Phone, Mail, MapPin } from 'lucide-react';
 import { PageLayout } from '../components/layout/PageLayout';
 import { SEO } from '../components/common/SEO';
 import { LeadForm } from '../components/common/LeadForm';
@@ -23,7 +23,7 @@ export const Contact = () => (
             <a href={`mailto:${ACADEMY_INFO.email}`}>{ACADEMY_INFO.email}</a></div></div>
           <div className="info-row"><span className="ic"><MapPin size={20} /></span><div><b>Visit</b><br />{ACADEMY_INFO.address}<br />
             <a href={ACADEMY_INFO.mapsUrl} target="_blank" rel="noopener noreferrer">Get directions on Google Maps</a></div></div>
-          <div className="info-row"><span className="ic"><Clock size={20} /></span><div><b>Follow us</b><div style={{ marginTop: 8 }} className="soc-dark"><Socials /></div></div></div>
+          <div className="follow"><b>Follow us</b><div className="soc-dark"><Socials /></div></div>
         </div>
         <div className="lead-card">
           <LeadForm variant="full" title="Send an enquiry" subtitle="We reply within working hours." formName="contact" />

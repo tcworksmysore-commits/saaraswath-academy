@@ -66,12 +66,21 @@ export const LeadForm = ({ variant = 'short', course = '', title, subtitle, form
   const full = variant === 'full';
   const brochure = variant === 'brochure';
 
-  const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+  // Name: letters (English or Kannada), spaces, dot only. Phone: digits only (a leading + allowed), max 13.
+  const CLEAN = {
+    name: (v) => v.replace(/[^\p{L}\p{M} .']/gu, '').replace(/\s{2,}/g, ' ').slice(0, 60),
+    phone: (v) => v.replace(/(?!^\+)[^\d]/g, '').slice(0, 13),
+  };
+  const set = (k) => (e) => {
+    const v = CLEAN[k] ? CLEAN[k](e.target.value) : e.target.value;
+    setF({ ...f, [k]: v });
+    if (err[k]) setErr({ ...err, [k]: undefined });
+  };
   const pick = (k) => (v) => setF({ ...f, [k]: v });
 
   const validate = () => {
     const e = {};
-    if (f.name.trim().length < 2) e.name = 'Please enter your name';
+    if (f.name.replace(/[^\p{L}]/gu, '').length < 2) e.name = 'Please enter your name (letters only)';
     const ph = f.phone.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
     if (!/^[6-9]\d{9}$/.test(ph)) e.phone = 'Enter a valid 10-digit mobile number';
     if (f.email && !/^\S+@\S+\.\S+$/.test(f.email)) e.email = 'Check the email address';
@@ -127,11 +136,11 @@ export const LeadForm = ({ variant = 'short', course = '', title, subtitle, form
     <form className="lf" onSubmit={submit} noValidate>
       {title && <div><h2>{title}</h2>{subtitle && <p className="sub" style={{ margin: '4px 0 2px' }}>{subtitle}</p>}</div>}
       <label>Full name
-        <input className={err.name ? 'bad' : ''} value={f.name} onChange={set('name')} autoComplete="name" placeholder="Your name" />
+        <input className={err.name ? 'bad' : ''} value={f.name} onChange={set('name')} autoComplete="name" placeholder="Your name" inputMode="text" maxLength={60} />
         {err.name && <span className="err">{err.name}</span>}
       </label>
       <label>Mobile number
-        <input className={err.phone ? 'bad' : ''} value={f.phone} onChange={set('phone')} type="tel" inputMode="numeric" autoComplete="tel" placeholder="10-digit mobile" maxLength={14} />
+        <input className={err.phone ? 'bad' : ''} value={f.phone} onChange={set('phone')} type="tel" inputMode="numeric" pattern="[+0-9]*" autoComplete="tel" placeholder="10-digit mobile" maxLength={13} />
         {err.phone && <span className="err">{err.phone}</span>}
       </label>
       <label>Course interested in

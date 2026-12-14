@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { MapPin, Quote, ArrowRight, Landmark, Building2, ShieldCheck, GraduationCap, Feather, Play, PhoneCall, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { openEnquiry } from './Enquire';
 import { LeadForm } from './LeadForm';
-import { getAssetUrl, ACADEMY_INFO, INITIAL_FACULTY, getWhatsAppLink } from '../../utils/constants';
+import { getAssetUrl, ACADEMY_INFO, INITIAL_FACULTY, VISITING_FACULTY, getWhatsAppLink } from '../../utils/constants';
 import { BrandIcon } from './Brand';
 
 // Visual building blocks for the premium layer (styles in styles/polish.css).
@@ -80,16 +80,17 @@ export const ExamTiles = ({ items }) => (
 );
 
 // Achievers as straight portrait cards (shown exactly as listed in constants.js).
-export const ResultsStrip = ({ items }) => (
-  <div className="rstrip">
-    {items.map(a => (
-      <figure key={a.id} className="rcard">
-        <img src={a.image} alt={a.name} width="300" height="375" loading="lazy" decoding="async" />
-        <figcaption><b>{a.name}</b><span>{a.exam}</span>{a.batch && <small>{a.batch}</small>}</figcaption>
-      </figure>
-    ))}
-  </div>
-);
+// Endless gliding row on Home (loop) or a plain grid elsewhere.
+export const ResultsStrip = ({ items, loop = false }) => {
+  const card = (a, i, dup) => (
+    <li key={`${a.id}${dup ? '-d' : ''}`} className="rcard" aria-hidden={dup || undefined}>
+      <img src={a.image} alt={dup ? '' : a.name} width="300" height="375" loading="lazy" decoding="async" draggable="false" />
+      <div className="rcap"><b>{a.name}</b><span>{a.exam}</span>{a.batch && <small>{a.batch}</small>}</div>
+    </li>
+  );
+  if (loop) return <LoopRow items={items} label="Our students" render={card} listClass="rstrip rloop" wrapClass="trow-wrap rwrap" speed={0.5} />;
+  return <ul className="rstrip">{items.map((a, i) => card(a, i, false))}</ul>;
+};
 
 // Vertical academy videos: poster first, the video loads only after a tap.
 export const VIDEOS = {
@@ -184,7 +185,7 @@ export const FacultyRow = ({ items = INITIAL_FACULTY }) => (
 );
 
 // Home "Your teachers": founder as a large mentor card, then every subject teacher as a portrait card.
-export const Teachers = ({ items = INITIAL_FACULTY }) => (
+export const Teachers = ({ items = [...INITIAL_FACULTY, ...VISITING_FACULTY] }) => (
   <>
     <div className="mentor">
       <figure className="mentor-ph"><img src={ACADEMY_INFO.founderPhoto} alt={ACADEMY_INFO.founder} width="420" height="420" loading="lazy" decoding="async" /></figure>
@@ -200,41 +201,55 @@ export const Teachers = ({ items = INITIAL_FACULTY }) => (
         </div>
       </div>
     </div>
-    <h3 className="tgrid-h">Subject teachers</h3>
+    <h3 className="tgrid-h">Subject teachers and visiting faculty</h3>
     <TeacherRow items={items} />
   </>
 );
 
-// One swipeable row of round teacher portraits (scroll-snap; mouse drag + arrows on desktop; pop-in on first view).
-const TeacherRow = ({ items }) => {
+// Endless, smoothly gliding row. Items are rendered twice; the scroll position wraps by one copy's width, so it never ends.
+// Still swipeable (touch/trackpad native, mouse drag, arrows on desktop); it pauses while hovered or touched and resumes after.
+export const LoopRow = ({ items, render, label, listClass = 'trow', wrapClass = 'trow-wrap', speed = 0.45 }) => {
   const ref = useRef(null);
-  const [ends, setEnds] = useState([true, false]);
-  const [pop, setPop] = useState('');
+  const st = useRef({ pos: 0, hold: 0, hover: false });
+  const pause = (ms = 2500) => { st.current.hold = performance.now() + ms; };
   useEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
-    const upd = () => setEnds([el.scrollLeft < 8, el.scrollLeft + el.clientWidth > el.scrollWidth - 8]);
-    upd();
-    el.addEventListener('scroll', upd, { passive: true });
-    window.addEventListener('resize', upd);
-    let io;
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const r = el.getBoundingClientRect();
-    if (!calm && 'IntersectionObserver' in window && r.top > window.innerHeight) {
-      setPop('pre');
-      io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setPop('in'); io.disconnect(); } }, { threshold: 0.25 });
-      io.observe(el);
-    }
-    return () => { el.removeEventListener('scroll', upd); window.removeEventListener('resize', upd); io && io.disconnect(); };
-  }, []);
+    let vis = true;
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver(([e]) => { vis = e.isIntersecting; }) : null;
+    io && io.observe(el);
+    const period = () => (el.children[items.length] ? el.children[items.length].offsetLeft - el.children[0].offsetLeft : 0);
+    let raf, last = performance.now();
+    const tick = (t) => {
+      const dt = Math.min(t - last, 64); last = t;
+      const s = st.current, p = period();
+      if (p > 0) {
+        if (!calm && vis && !s.hover && t > s.hold && !el.classList.contains('dragging')) {
+          s.pos += speed * dt / 16.7;
+          if (s.pos >= p) s.pos -= p;
+          el.scrollLeft = s.pos;
+        } else {
+          // user is in control: keep the loop endless in both directions
+          if (el.scrollLeft >= p) el.scrollLeft -= p;
+          else if (el.scrollLeft <= 0 && t < s.hold) el.scrollLeft += p;
+          s.pos = el.scrollLeft;
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(raf); io && io.disconnect(); };
+  }, [items.length, speed]);
   const go = (d) => {
+    pause(2200);
     const el = ref.current;
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollBy({ left: d * el.clientWidth * 0.75, behavior: calm ? 'auto' : 'smooth' });
+    el.scrollBy({ left: d * el.clientWidth * 0.6, behavior: 'smooth' });
   };
   // Mouse drag to scroll (touch and trackpads scroll natively).
   const drag = useRef(null);
   const down = (e) => {
+    pause();
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
     drag.current = { x: e.clientX, s: ref.current.scrollLeft, moved: false };
   };
@@ -248,28 +263,36 @@ const TeacherRow = ({ items }) => {
   const up = () => {
     if (!drag.current) return;
     drag.current = null;
-    const el = ref.current;
-    const x = el.scrollLeft;
-    el.classList.remove('dragging');
-    el.scrollLeft = x; // re-snap gently from where the drag stopped
+    ref.current.classList.remove('dragging');
+    pause();
   };
   return (
-    <div className={`trow-wrap${ends[0] ? ' at-start' : ''}${ends[1] ? ' at-end' : ''}`}>
-      <button type="button" className="trow-nav prev" aria-label="Previous teachers" onClick={() => go(-1)} disabled={ends[0]}><ChevronLeft size={20} /></button>
-      <ul className={`trow ${pop}`} ref={ref} tabIndex={0} aria-label="Subject teachers, swipe to see all"
-        onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerLeave={up} onDragStart={e => e.preventDefault()}>
-        {items.map((f, i) => (
-          <li key={f.id} className="tcir" style={{ '--i': i }}>
-            <span className="tcir-ph"><img src={web(`tc-${f.image.split('/').pop()}`)} alt={f.name} width="320" height="320" loading="lazy" decoding="async" draggable="false" /></span>
-            <b>{f.name}</b>
-            <span className="tcir-sub">{f.specialization}</span>
-          </li>
-        ))}
+    <div className={`${wrapClass} loop`}
+      onPointerEnter={e => { if (e.pointerType === 'mouse') st.current.hover = true; }}
+      onPointerLeave={e => { st.current.hover = false; up(e); }}>
+      <button type="button" className="trow-nav prev" aria-label={`Previous: ${label}`} onClick={() => go(-1)}><ChevronLeft size={20} /></button>
+      <ul className={`${listClass} loop-list`} ref={ref} tabIndex={0} aria-label={`${label}, swipe to see all`}
+        onPointerDown={down} onPointerMove={move} onPointerUp={up} onTouchStart={() => pause(3000)} onWheel={() => pause()}
+        onFocus={() => pause(6000)} onDragStart={e => e.preventDefault()}>
+        {items.map((it, i) => render(it, i, false))}
+        {items.map((it, i) => render(it, i, true))}
       </ul>
-      <button type="button" className="trow-nav next" aria-label="Next teachers" onClick={() => go(1)} disabled={ends[1]}><ChevronRight size={20} /></button>
+      <button type="button" className="trow-nav next" aria-label={`Next: ${label}`} onClick={() => go(1)}><ChevronRight size={20} /></button>
     </div>
   );
 };
+
+const TeacherRow = ({ items }) => (
+  <LoopRow items={items} label="Teachers" render={(f, i, dup) => (
+    <li key={`${f.id}${dup ? '-d' : ''}`} className="tcir" aria-hidden={dup || undefined}>
+      <span className="tcir-ph"><img src={web(`tc-${f.image.split('/').pop()}`)} alt={dup ? '' : f.name} width="320" height="320" loading="lazy" decoding="async" draggable="false" /></span>
+      <b>{f.name}</b>
+      <span className="tcir-sub">{f.specialization}</span>
+      {f.visiting && <span className="tcir-tag">Visiting faculty</span>}
+      {f.lead && <span className="tcir-tag lead">{f.lead}</span>}
+    </li>
+  )} />
+);
 
 // One large testimonial quote with a photo.
 export const Testimonial = ({ a }) => (
