@@ -268,6 +268,15 @@ study-centre visit (day + morning/evening) + 3-tap path chooser quiz. NOT: demo 
   Allow (USER clicks); (2) Run `setupDailySummary`; (3) Deploy > New deployment > Web app, Execute as Me, Access Anyone (USER clicks
   Deploy/Authorize); (4) put the /exec URL in constants.js `LEAD_URL` fallback, build, push; (5) test one lead (sheet row + alert
   mail), delete the test row with the user's OK.
+- **Google Maps listing (checked 2026-12-14):** "Saaraswath IAS KAS Academy & Study Centre" (4.8, 144 reviews, listed hours close 1 AM)
+  is already claimed by ANOTHER Google account (no "Own this business?" link); saaraswath.mysore@gmail.com manages 0 businesses.
+  Listing has NO website. Fix: the owner account (maybe srisaaraswath@gmail.com) adds saaraswath.mysore@gmail.com as Owner in
+  Business Profile > Menu > Business Profile settings > People and access; or send Google's "Request access" (needs user OK).
+  Then add the website link + check hours.
+  **Access request SENT 2026-12-14** (user's yes) from saaraswath.mysore@gmail.com: Management access, relationship Owner,
+  contact "Sri Saaraswath Academy", 7619415566, email shared with owner. Current owner = ra…@gmail.com. If no reply by
+  **17 Dec 2026**, go back to business.google.com (same listing > Request access page) to claim it ourselves (Google may verify by
+  phone/SMS/video). Once in: add website link, check hours (listing says closes 1 AM), then promote to Owner if needed.
 
 ## Older phase 2 notes
 - Inner pages (UPSC, KAS, About, Courses, Faculty, Achievements, Gallery, Admissions) still use the older dark-hero inline-style design; restyle to site.css.
