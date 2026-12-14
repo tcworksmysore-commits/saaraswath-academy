@@ -31,7 +31,7 @@ export const Navbar = () => {
           <div className="strip-phones">
             {ACADEMY_INFO.phoneNumbers.map(n => <a key={n} href={telLink(n)}>📞 {n}</a>)}
           </div>
-          <span className="strip-msg">Kuvempunagar, Mysuru · Free call with a mentor</span>
+          <span className="strip-msg">Admissions open · Limited seats in each batch</span>
           <Socials />
         </div>
       </div>
@@ -43,7 +43,7 @@ export const Navbar = () => {
           </nav>
           <div className="hdr-cta">
             <a className="b b-line" href={telLink(p1)}><Phone size={17} /> {p1}</a>
-            <button className="b b-gold" onClick={() => openEnquiry({ form: 'header' })}>Get a call back</button>
+            <button className="b b-gold" onClick={() => openEnquiry({ form: 'header' })}>Apply for your seat</button>
           </div>
           <button className="burger" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open}><Menu size={24} /></button>
         </div>
@@ -62,7 +62,7 @@ export const Navbar = () => {
               ))}
             </nav>
             <div className="calls">
-              <button className="b b-gold b-block" onClick={() => { setOpen(false); openEnquiry({ form: 'menu' }); }}>Get a call back</button>
+              <button className="b b-gold b-block" onClick={() => { setOpen(false); openEnquiry({ form: 'menu' }); }}>Apply for your seat</button>
               <a className="b b-wa b-block" href={getWhatsAppLink()} target="_blank" rel="noopener noreferrer"><BrandIcon name="whatsapp" /> WhatsApp</a>
               {ACADEMY_INFO.phoneNumbers.map(n => <a key={n} className="b b-line b-block" href={telLink(n)}><Phone size={17} /> {n}</a>)}
             </div>

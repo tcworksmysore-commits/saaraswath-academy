@@ -204,6 +204,60 @@ no Search Console code yet, no GBP link/hours (never guess hours), Kannada phras
   Markdown.jsx now supports `1.` lists and `*italic*`.
 - Idea for later: a monthly current-affairs post from PIB Backgrounders (same format) keeps the articles fresh for Google.
 
+## Phase 7 brief (user 2026-12-14): full professional redesign for leads. SHOW LOCALLY, NO PUSH until the user approves.
+User (gist): "rethink the whole layout and structure, the best professional way; lead generating in every possible way; see other
+websites in this niche and others, take their best features; discuss with me what brings leads." Answers already given:
+1. **Sri Pooja** card (INITIAL_ACHIEVERS a1, `center` field exists): show "Studied at Saaraswath Study Centre, Mysuru" under her
+   name. Other result cards unchanged.
+2. **Timed pop-up** ~25 s after landing, once per visitor (localStorage, e.g. 7 days): offer "Free UPSC/KAS booklist + a call from
+   a mentor" (name, phone, course) → sends the lead, then shows/downloads the booklist. Never on top of an open form; easy close.
+3. **Extra lead tools:** exit-intent pop-up (desktop, different offer, once per session) + sticky call-back bar on phones;
+   **free downloads behind the form** (KAS/UPSC syllabus, booklist, previous papers: official/verified content only, no fake counts).
+   NOT chosen: eligibility checker, WhatsApp/Telegram CA group capture.
+4. **Leads backend: Claude does it in the user's Chrome** (Claude in Chrome only, never the built-in browser), signed in to
+   saaraswath.mysore@gmail.com: new Google Sheet "Saaraswath Leads" → Apps Script = this repo's `google-apps-script/Code.gs` merged
+   with Srutisagar's daily summary (`E:\WEB SITES\Srutisagar Enhanced learning\apps-script\Code.gs`: `dailySummary` + trigger at
+   8 PM IST) + instant alert per lead. The USER clicks Google's Authorize/Allow and Deploy; Claude never approves for them. Put the
+   /exec URL in constants.js `LEAD_URL`; test one lead end to end (sheet row + alert mail), then delete the test row with the user's OK.
+Steps: (a) research 6-10 top sites (IAS: Vision, Drishti, Vajiram, NEXT IAS, Shankar, Insights + Karnataka academies + 2-3
+best lead-gen sites in other niches), note best features (side note, short); (b) propose the new sitemap/home structure + a list
+of lead ideas to the user in ONE batch of questions before building; (c) build, check 375 + 1280, no console errors;
+(d) show the user locally in Chrome (`npx vite preview` in client/, URL /saaraswath-academy/); push only after their yes.
+Keep the house rules above: humble copy, no superlatives, no fake numbers, fee line without numbers, results cards untouched.
+**Phase 7 answers (2026-12-14, research note: side-session-notes `phase7_research.md`):** user: "only take good features, psychologically
+design the site, strictly". Home = decision path: hero (selection faces + Google rating + call back / free booklist) -> pick your exam
+-> results -> mentor + teachers -> how we teach -> free downloads -> visit the study centre -> FAQ + form. Google badge "4.8 on Google,
+144 reviews" (seen 2026-12-14) linking to reviews: YES. Batches: no dates, "ask for the next batch date". Extras: book a free
+study-centre visit (day + morning/evening) + 3-tap path chooser quiz. NOT: demo class, parent section.
+
+## Phase 7 build (2026-12-14): built + checked locally, NOT committed/pushed (waiting for the user's yes)
+- Home.jsx rebuilt in the decision-path order (hero proof row = `GoogleBadge` + `HeroFaces`; exam tiles + `PathQuiz`; results +
+  "Talk to their mentor"; teachers; how we teach + "ask the next batch date" strip; `DownloadCards` + free guides; `#visit` with
+  visit form + videos + gallery; FAQ (2 new Qs) + call-back card). New: `components/common/Leads.jsx`, `styles/leads.css`, `data/downloads.js`.
+- LeadForm: variants `download` (prop `dl`: id / item / 'booklist' = by course) and `visit` (next 6 days + morning/evening),
+  prop `note` (quiz answers); `markLead()` sets localStorage `sa-lead`. Enquire.jsx: modal takes title/sub/kicker; `LeadPopups`
+  (25 s booklist offer, once / 7 days, `sa-pop-t`; desktop exit offer = book a visit, once / session; never over a form/modal or after a lead).
+- Booklist PDFs `public/downloads/{upsc,kas}-booklist.pdf` from `client/scripts/make_booklists.mjs` (headless Edge). Papers/syllabus = official links only.
+- Sri Pooja: `studied` field shown on the results card + /achievements. Google rating in constants `ACADEMY_INFO.google` (update by hand).
+- /free-resources has the download cards on top. Checked 1280 + 375: no console errors, no horizontal scroll, quiz + pop-up work.
+- Next: user approves -> commit + push; then step 4 (Leads sheet + Apps Script, user signed in to saaraswath.mysore@gmail.com).
+- Open question to confirm: visit days include Sunday (academy hours unknown).
+- **7b (same day, user: "think like an aspirant; 'get a call back' irritating -> 'apply for your seat', smaller"):** main CTA everywhere =
+  "Apply for your seat" (header, menu, phone bar "Apply", sticky bar, bands, founder, landings); short LeadForm = compact apply card
+  (name, mobile, course; message "Applied for a seat"; fine print "Free to apply · No payment now · Limited seats in each batch" +
+  "Have a question? Call · WhatsApp"); Contact `full` form = "Send my enquiry". User-approved fact: "Limited seats in each batch" (no number).
+  Home: "What you get at Saaraswath" (6 concrete items, replaces Why), Kannada sub-lines under section heads, after-results "They started
+  where you are now". Calmer look: hero near-white, no cream sections, gold only on Apply buttons. Top strip "Admissions open · Limited seats".
+  Apps Script alert (step 4) should title apply leads "New seat application".
+- **7c visual pass:** removed sticky hero form (overlapped the ticks); desktop hero balanced (photo 16:10 without mentor chip; Google
+  badge + faces under the form on desktop `.proof-d`, in the intro on phones `.proof-m`); exam tiles 2-col beside the quiz; Home
+  downloads = 4 cards (brochure elsewhere); results on a deep navy band (`.sec-navy`, `.b-ghost`); closing apply card (`.cbk`, all
+  pages) deep navy. Checked 1536 + 375, no console errors, no horizontal scroll.
+- **7d phone pass (user: "pictures too big on mobile, plan all of mobile"):** leads.css `@media (max-width: 599.98px)` block: hero
+  building photo hidden on phones (it is in Visit us), booklist + call side by side; exam tiles icon + name only; result cards 136px
+  (2.5 visible); founder photo round 124px, text centred; tighter feature / download / visit / cta cards; section padding 44px.
+  Home on phones 13.6k -> 12.1k px tall. Desktop unchanged.
+
 ## Older phase 2 notes
 - Inner pages (UPSC, KAS, About, Courses, Faculty, Achievements, Gallery, Admissions) still use the older dark-hero inline-style design; restyle to site.css.
 - /study-materials page (unlinked now) lists "official question papers" that all download the brochure, with made-up download counts: fix or remove.

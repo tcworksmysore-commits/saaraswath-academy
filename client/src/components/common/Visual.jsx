@@ -85,7 +85,7 @@ export const ResultsStrip = ({ items, loop = false }) => {
   const card = (a, i, dup) => (
     <li key={`${a.id}${dup ? '-d' : ''}`} className="rcard" aria-hidden={dup || undefined}>
       <img src={a.image} alt={dup ? '' : a.name} width="300" height="375" loading="lazy" decoding="async" draggable="false" />
-      <div className="rcap"><b>{a.name}</b><span>{a.exam}</span>{a.batch && <small>{a.batch}</small>}</div>
+      <div className="rcap"><b>{a.name}</b><span>{a.exam}</span>{a.batch && <small>{a.batch}</small>}{a.studied && <small className="studied">{a.studied}</small>}</div>
     </li>
   );
   if (loop) return <LoopRow items={items} label="Our students" render={card} listClass="rstrip rloop" wrapClass="trow-wrap rwrap" speed={0.5} />;
@@ -122,24 +122,25 @@ export const VideoPair = () => (
 // Phone-only hero buttons, shown above the fold (the hero form sits below the photo on phones).
 export const HeroCtaM = ({ waMsg }) => (
   <div className="hero-cta-m">
-    <a className="b b-gold" href="#enquire"><PhoneCall size={18} /> Get a call back</a>
+    <a className="b b-gold" href="#enquire">Apply for your seat</a>
     <a className="b b-wa" href={getWhatsAppLink(waMsg)} target="_blank" rel="noopener noreferrer"><BrandIcon name="whatsapp" /> WhatsApp us</a>
   </div>
 );
 
 // Short "request a call back" card placed mid-page (same LeadForm, no popup).
-export const CallbackCard = ({ course = '', form = 'callback', title = 'Prefer to talk first?' }) => (
+export const CallbackCard = ({ course = '', form = 'callback', title = 'Ready to start?' }) => (
   <div className="cbk">
     <div className="cbk-txt">
       <span className="cbk-ic"><PhoneCall size={22} /></span>
       <h2>{title}</h2>
-      <p>Leave your name and number. A mentor, not a salesperson, calls you back to answer your questions about the course, batch and fees.</p>
+      <p>Applying is free and takes a minute. A mentor, not a salesperson, calls you to talk about the course, the batch and the fee. You join only if it feels right.</p>
       <ul>
-        <li><Check size={16} /> Free, no pressure to join</li>
+        <li><Check size={16} /> Free to apply, no payment now</li>
+        <li><Check size={16} /> Limited seats in each batch, so every student is known by name</li>
         <li><Check size={16} /> Kannada or English, as you prefer</li>
       </ul>
     </div>
-    <div className="cbk-form"><LeadForm title="Get a call back" course={course} formName={form} /></div>
+    <div className="cbk-form"><LeadForm title="Apply for your seat" course={course} formName={form} /></div>
   </div>
 );
 
@@ -196,7 +197,7 @@ export const Teachers = ({ items = [...INITIAL_FACULTY, ...VISITING_FACULTY] }) 
         <p>{ACADEMY_INFO.founderExperience}</p>
         <p>{ACADEMY_INFO.founderBio}</p>
         <div className="hero-actions">
-          <button className="b b-gold" onClick={() => openEnquiry({ form: 'founder' })}>Get a call back</button>
+          <button className="b b-gold" onClick={() => openEnquiry({ form: 'founder' })}>Apply for your seat</button>
           <Link className="b b-line" to="/about">About the academy</Link>
         </div>
       </div>
@@ -330,9 +331,9 @@ export const StickyCta = ({ label, course, form }) => {
     <div className={`scta${show ? ' on' : ''}`} aria-hidden={!show}>
       <div className="wrap">
         <b>{label}</b>
-        <span className="scta-note">Free call with a mentor · Kuvempunagar, Mysuru</span>
+        <span className="scta-note">Free to apply · Limited seats · Kuvempunagar, Mysuru</span>
         <button className="b b-line" tabIndex={show ? 0 : -1} onClick={() => openEnquiry({ course, form: `${form}-fees` })}>Get fee details</button>
-        <button className="b b-gold" tabIndex={show ? 0 : -1} onClick={() => openEnquiry({ course, form: `${form}-call` })}>Get a call back</button>
+        <button className="b b-gold" tabIndex={show ? 0 : -1} onClick={() => openEnquiry({ course, form: `${form}-call` })}>Apply for your seat</button>
       </div>
     </div>
   );

@@ -86,7 +86,7 @@ export const CourseLanding = ({ slug }) => {
           </div>
           <div className="hg-photo rise d1"><PhotoStack photo={HERO_PHOTO[l.exam]} eager /></div>
           <div className="lead-card hg-form rise d2" id="enquire">
-            <LeadForm title="Get a call back" subtitle="A short call with a mentor about batch dates, timings and the fee." course={course} formName={`${l.exam}-landing`} />
+            <LeadForm title="Apply for your seat" subtitle="Free to apply. A mentor calls you about batch dates, timings and the fee." course={course} formName={`${l.exam}-landing`} />
           </div>
           <div className="hg-extra">
             <ul className="ticks">{l.ticks.map(t => <li key={t}><CheckCircle2 size={20} /> {t}</li>)}</ul>

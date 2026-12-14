@@ -55,6 +55,8 @@ export const ACADEMY_INFO = {
   founderPhoto: getAssetUrl("/images/founder/dr-vasanth-kumar.webp"),
   brochurePath: getAssetUrl("/brochures/academy-brochure.pdf"),
   mapsUrl: "https://maps.app.goo.gl/HsmnvRnqMMPBs4c49",
+  // Google rating, copied by hand from the Google listing (checked 14 Dec 2026). Update both numbers together.
+  google: { rating: "4.8", reviews: 144, url: "https://maps.app.goo.gl/HsmnvRnqMMPBs4c49" },
 };
 
 // Google Apps Script web-app URL (ends in /exec). See google-apps-script/SETUP.md.
@@ -294,6 +296,7 @@ export const INITIAL_ACHIEVERS = [
     batch: "Batch 2023",
     role: "Indian Administrative Service",
     center: "Saaraswath Study Centre, Mysuru",
+    studied: "Studied at Saaraswath Study Centre, Mysuru",
     quote: "The personalized conceptual guidance and answer writing rigor at Saaraswath Academy shaped my mindset and path to clearing the prestigious Civil Services.",
     image: getAssetUrl("/images/achievements/sri-pooja.webp")
   },

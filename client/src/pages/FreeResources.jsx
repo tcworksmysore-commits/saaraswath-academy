@@ -8,6 +8,7 @@ import { PHOTOS } from '../components/common/Visual';
 import { BrandIcon } from '../components/common/Brand';
 import { ACADEMY_INFO } from '../utils/constants';
 import { sortedArticles } from '../data/articles';
+import { DownloadCards } from '../components/common/Leads';
 
 // Honest list of free, official sources. Previous papers and syllabus are always taken from the official sites.
 const OFFICIAL = [
@@ -30,6 +31,13 @@ export const FreeResources = () => (
     <PageHero photo={PHOTOS.readingHall} crumbs={[['Free resources']]} title="Free resources" text="Official sources for previous papers, syllabus and books. Always download papers from the official websites." />
     <section className="sec">
       <div className="wrap">
+        <SecHead tag="Free" title="Free booklists and papers" text="Our one-page booklists, and the official UPSC and KPSC papers. Leave your number once and it opens." />
+        <DownloadCards />
+      </div>
+    </section>
+    <section className="sec sec-alt">
+      <div className="wrap">
+        <SecHead tag="Official" title="Official sources" text="Always take papers and syllabus from the official websites." />
         <div className="grid g3">
           {OFFICIAL.map(([t, d, url]) => (
             <a key={t} className="card art" href={url} target="_blank" rel="noopener noreferrer">

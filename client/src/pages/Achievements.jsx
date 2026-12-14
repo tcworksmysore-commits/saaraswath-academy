@@ -22,6 +22,7 @@ export const Achievements = () => (
               <h2 className="h3">{a.name}</h2>
               <div className="ex">{a.exam}</div>
               <div className="role-s">{a.role} · {a.batch}</div>
+              {a.studied && <div className="role-s studied">{a.studied}</div>}
               <q>{a.quote}</q>
             </figure>
           ))}

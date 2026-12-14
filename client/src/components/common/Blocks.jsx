@@ -58,7 +58,7 @@ export const CtaBand = ({ title = 'Start with a short call', text = 'Visit us at
       <div className="band">
         <div><h2>{title}</h2><p>{text}</p></div>
         <div className="acts">
-          <button className="b b-gold" onClick={() => openEnquiry({ course, form })}>Get a call back</button>
+          <button className="b b-gold" onClick={() => openEnquiry({ course, form })}>Apply for your seat</button>
           <a className="b b-wa" href={getWhatsAppLink(waMsg)} target="_blank" rel="noopener noreferrer"><BrandIcon name="whatsapp" /> WhatsApp us</a>
         </div>
       </div>

@@ -16,6 +16,7 @@ import './styles/components.css';
 import './styles/responsive.css';
 import './styles/site.css';
 import './styles/polish.css';
+import './styles/leads.css';
 
 const basename = import.meta.env.BASE_URL || '/';
 const el = document.getElementById('root');

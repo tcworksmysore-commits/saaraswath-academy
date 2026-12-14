@@ -2,7 +2,7 @@ import React from 'react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { ScrollToTop } from './ScrollToTop';
-import { EnquiryModal, ContactBar } from '../common/Enquire';
+import { EnquiryModal, ContactBar, LeadPopups } from '../common/Enquire';
 
 export const PageLayout = ({ children, whatsappMessage }) => (
   <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', background: '#fff' }}>
@@ -12,6 +12,7 @@ export const PageLayout = ({ children, whatsappMessage }) => (
     <Footer />
     <ContactBar whatsappMessage={whatsappMessage} />
     <EnquiryModal />
+    <LeadPopups />
   </div>
 );
 

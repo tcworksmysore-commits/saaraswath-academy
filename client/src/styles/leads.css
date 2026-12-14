@@ -1,0 +1,202 @@
+/* Phase 7: lead tools (Google badge, hero proof, path quiz, downloads, visit, pop-ups) */
+
+/* Google rating badge */
+.gbadge { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px 6px 6px; border-radius: 999px;
+  background: #fff; border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(16, 38, 79, .08); color: var(--navy); text-decoration: none; }
+.gbadge:hover { border-color: #c9d4e6; }
+.g-g { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 16px;
+  background: conic-gradient(#ea4335 0 25%, #fbbc05 0 50%, #34a853 0 75%, #4285f4 0); color: #fff; }
+.gbadge > b { font-size: 17px; }
+.g-stars { display: inline-flex; color: #f5a623; }
+.g-n { font-size: 13px; color: var(--muted); font-weight: 600; }
+.gb-c { box-shadow: none; }
+
+/* Hero proof row */
+.proof { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 16px 0 4px; }
+.hfaces { display: inline-flex; align-items: center; gap: 10px; color: var(--navy); text-decoration: none; min-height: 44px; }
+.hf-imgs { display: inline-flex; }
+.hf-imgs img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(16, 38, 79, .18); margin-left: -10px; background: #eef2f8; }
+.hf-imgs img:first-child { margin-left: 0; }
+.hfaces b { display: block; font-size: 14px; line-height: 1.2; }
+.hfaces small { font-size: 12.5px; color: var(--muted); }
+.hfaces:hover b { text-decoration: underline; }
+
+/* Section 2: exam tiles + quiz */
+.pick { display: grid; gap: 28px; }
+@media (min-width: 960px) { .pick { grid-template-columns: 1.15fr 1fr; align-items: start; gap: 40px; } .pick .mini-h { text-align: left; } }
+.quiz { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px; box-shadow: 0 10px 30px rgba(16, 38, 79, .08); }
+.qz-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.qz-step { font-size: 12.5px; font-weight: 700; color: var(--accent-ink, #9a6a00); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+.qz-bar { flex: 1; height: 6px; border-radius: 6px; background: #eef2f8; overflow: hidden; }
+.qz-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-2), var(--gold)); transition: width .3s; }
+.quiz h3 { font-family: var(--font-display, serif); color: var(--navy); font-size: 21px; margin: 4px 0 14px; }
+.qz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.qz-opts button { min-height: 52px; padding: 10px 12px; border-radius: 14px; border: 1.5px solid var(--line); background: #f8fafd; color: var(--navy);
+  font-family: inherit; font-weight: 600; font-size: 15px; line-height: 1.25; cursor: pointer; transition: border-color .15s, background .15s, transform .15s; }
+.qz-opts button:hover, .qz-opts button:focus-visible { border-color: var(--navy-2); background: #fff; transform: translateY(-1px); }
+.qz-back { margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; border: 0; background: none; color: var(--muted);
+  font-family: inherit; font-weight: 600; font-size: 14px; cursor: pointer; padding: 0; }
+.qz-done p { color: var(--muted); margin: -6px 0 12px; font-size: 15px; line-height: 1.55; }
+
+/* After results */
+.after-results { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: 26px; text-align: center; }
+.after-results p { width: 100%; color: var(--navy); font-weight: 600; font-size: 16.5px; margin: 0 0 2px; }
+.rcap .studied { display: block; margin-top: 3px; color: var(--accent-ink, #9a6a00); font-weight: 700; }
+.ach .studied { color: var(--accent-ink, #9a6a00); font-weight: 700; }
+
+/* Next batch strip */
+.nextbatch { display: grid; gap: 14px; align-items: center; margin-top: 28px; padding: 20px; border-radius: 18px;
+  background: var(--gold-soft); border: 1px solid #f0dca5; }
+.nextbatch h3 { font-family: var(--font-display, serif); color: var(--navy); font-size: 20px; margin: 0 0 4px; }
+.nextbatch p { color: var(--muted); margin: 0; }
+.nb-ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: #fff; color: var(--gold); }
+@media (min-width: 760px) { .nextbatch { grid-template-columns: auto 1fr auto; padding: 22px 26px; } }
+
+/* Free downloads */
+.dls { display: grid; gap: 12px; }
+@media (min-width: 700px) { .dls { grid-template-columns: 1fr 1fr; } }
+.dls > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.dl { display: grid; grid-template-columns: auto 1fr; grid-template-areas: 'ic t' 'ic k'; gap: 4px 14px; text-align: left; padding: 18px;
+  border-radius: 16px; background: #fff; border: 1px solid var(--line); cursor: pointer; font: inherit; color: inherit;
+  transition: border-color .15s, box-shadow .15s, transform .15s; }
+.dl:hover, .dl:focus-visible { border-color: #c9d4e6; box-shadow: 0 12px 28px rgba(16, 38, 79, .1); transform: translateY(-2px); }
+.dl-ic { grid-area: ic; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: #eef3fb; color: var(--navy-2); }
+.dl-t { grid-area: t; }
+.dl-t b { display: block; color: var(--navy); font-size: 16.5px; }
+.dl-t small { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.45; margin-top: 2px; }
+.dl-k { grid-area: k; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--accent-ink, #9a6a00); margin-top: 6px; }
+.guides { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); display: grid; gap: 12px; justify-items: start; }
+.guides h3 { color: var(--navy); font-size: 18px; margin: 0; }
+.guides ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; width: 100%; }
+.guides li a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; color: var(--navy-2); font-weight: 600;
+  text-decoration: none; border-bottom: 1px dashed var(--line); }
+.guides li a:hover { color: var(--navy); }
+@media (min-width: 860px) { .guides ul { grid-template-columns: 1fr 1fr; column-gap: 28px; } }
+
+/* Visit the study centre */
+.visit { display: grid; gap: 28px; }
+@media (min-width: 960px) { .visit { grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: start; } }
+.visit-txt h2 { font-family: var(--font-display, serif); font-size: clamp(26px, 5vw, 40px); line-height: 1.15; color: var(--navy); margin: 8px 0 10px; }
+.visit-txt > p { color: var(--muted); font-size: 16px; line-height: 1.6; }
+.visit-txt .addr { display: flex; gap: 8px; align-items: flex-start; color: var(--navy); font-size: 15px; margin: 14px 0 22px; }
+.visit-txt .addr svg { flex: none; color: var(--gold); margin-top: 2px; }
+.visit-form { position: relative; padding: 22px; }
+
+/* End actions */
+.end-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+
+/* Offer pop-ups */
+.modal-offer .kick { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 6px; padding: 4px 12px; border-radius: 999px;
+  background: var(--gold-soft); color: var(--accent-ink, #9a6a00); font-weight: 700; font-size: 13px; }
+.modal-offer h3 { font-family: var(--font-display, serif); font-size: 23px; line-height: 1.2; }
+.nothanks { display: block; margin: 10px auto 0; min-height: 40px; border: 0; background: none; color: var(--muted); font-family: inherit; font-weight: 600; font-size: 14px;
+  text-decoration: underline; cursor: pointer; }
+
+/* Phase 7b: calmer look. Mostly white and soft navy; gold only on the main action ("Apply for your seat"). */
+.hero { background: radial-gradient(900px 420px at 88% -12%, rgba(242, 182, 42, .10), transparent 62%),
+  radial-gradient(760px 420px at -8% 8%, #eaf1fc 0%, transparent 62%), #fbfcfe; }
+.hero .blob { opacity: .5; }
+.sec-cream { background: #fff; }
+.kn-sub { font-family: var(--font-kannada, inherit); color: var(--navy-2); font-weight: 600; font-size: 15.5px; opacity: .85; margin-top: 4px; }
+.sh .kn-sub { margin: 6px auto 0; }
+.mini-h + .kn-sub { text-align: center; margin: -10px 0 16px; }
+@media (min-width: 960px) { .pick .mini-h + .kn-sub { text-align: left; } }
+.kn-l { margin: -4px 0 10px; }
+
+/* Compact apply card */
+.hg-form .lf { gap: 12px; }
+.hg-form.lead-card { padding: 22px 22px 18px; }
+.apply-fine { display: grid; gap: 4px; text-align: center; }
+.apply-fine span:first-child { color: var(--navy-2); font-weight: 700; }
+.apply-fine a { font-weight: 700; color: var(--navy-2); }
+
+/* Phase 7c: balance + contrast */
+@media (min-width: 960px) {
+  .hero-lp .pstack .f-main img { aspect-ratio: 16 / 10; }
+  .hero-lp .hg-photo { align-self: start; }
+}
+.visit-txt .tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--gold); text-transform: uppercase; }
+
+/* Results on a deep navy band: the faces are the proof, so they get the stage */
+.sec-navy { position: relative; overflow: hidden; color: #fff;
+  background: radial-gradient(700px 320px at 90% 0%, rgba(242, 182, 42, .16), transparent 65%),
+              radial-gradient(700px 360px at 0% 100%, rgba(59, 130, 246, .18), transparent 65%), linear-gradient(180deg, #10264f, #0b1d3f); }
+.sec-navy .sh h2 { color: #fff; }
+.sec-navy .sh p { color: rgba(255, 255, 255, .78); }
+.sec-navy .kn-sub { color: #f6d27a; opacity: 1; }
+.sec-navy .rcard { border-color: transparent; box-shadow: 0 18px 40px rgba(0, 0, 0, .28); }
+.sec-navy .after-results p { color: #fff; }
+.b-ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, .45); }
+.b-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, .06); }
+
+/* Closing apply card: deep navy so the last step feels important */
+.cbk { background: radial-gradient(520px 260px at 100% 0%, rgba(242, 182, 42, .18), transparent 65%), linear-gradient(135deg, #173568, #0d2148);
+  border: 0; box-shadow: 0 30px 60px rgba(13, 33, 72, .28); }
+.cbk-txt h2 { color: #fff; font-family: var(--font-display, serif); font-weight: 600; letter-spacing: -.01em; }
+.cbk p { color: rgba(255, 255, 255, .8); }
+.cbk li { color: #fff; }
+.cbk li svg { color: var(--gold-2); }
+.cbk-ic { background: rgba(255, 255, 255, .1); }
+.cbk-form { border: 0; }
+@media (min-width: 960px) {
+  .pick .exams { grid-template-columns: 1fr 1fr; }
+  .proof-m { display: none; }
+}
+@media (max-width: 959.98px) { .proof-d { display: none; } }
+.proof-d { margin: 4px 0 18px; }
+.pick .exams > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* Phase 7d: phone layout (planned for 360-420px screens: shorter page, smaller cards, nothing oversized) */
+@media (max-width: 599.98px) {
+  .sec { padding-top: 44px; padding-bottom: 44px; }
+  .sh h2 { font-size: 26px; }
+  .sh p { font-size: 14.5px; }
+  /* Hero: no building photo here (it is in "Visit us"); two small buttons side by side */
+  .hero-lp .hg-photo { display: none; }
+  .hero-lp .hg-extra .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hero-lp .hg-extra .hero-actions .b { padding-left: 8px; padding-right: 8px; font-size: 14px; }
+  .hg-form.lead-card { padding: 18px 16px 14px; }
+  /* Exam tiles: icon + name only */
+  .exam { flex-direction: row; align-items: center; gap: 10px; padding: 12px 30px 12px 12px; border-radius: 14px; }
+  .exam small { display: none; }
+  .exam-ic { width: 36px; height: 36px; border-radius: 10px; margin: 0; flex: none; }
+  .exam b { font-size: 14.5px; }
+  .exam-go { top: 50%; transform: translateY(-50%); right: 10px; }
+  .quiz { padding: 16px; }
+  .quiz h3 { font-size: 19px; }
+  .qz-opts button { min-height: 46px; font-size: 14px; }
+  /* Results: smaller cards so two and a half show (it reads as a row to swipe) */
+  .rloop .rcard { flex-basis: 136px; }
+  .rloop { gap: 10px; }
+  .rcard { padding: 5px 5px 10px; border-radius: 14px; }
+  .rcard img { border-radius: 10px; }
+  .rcard .rcap { padding: 8px 3px 0; }
+  .rcard b { font-size: 13.5px; }
+  .rcard span { font-size: 11.5px; }
+  .rcard small, .rcap .studied { font-size: 11px; }
+  /* Founder card: a round photo like the teacher row, text centred */
+  .mentor { padding: 20px 16px; text-align: center; gap: 12px; }
+  .mentor-ph img { max-width: 124px; border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--gold-2); }
+  .mentor h3 { font-size: 24px; }
+  .mentor p { font-size: 14.5px; line-height: 1.6; }
+  .mentor .hero-actions { justify-content: center; }
+  /* What you get + downloads: tighter cards */
+  .feat-x { padding: 14px; gap: 12px; }
+  .feat-x .ic { width: 40px; height: 40px; border-radius: 12px; }
+  .feat h3 { font-size: 16.5px; }
+  .feat p { font-size: 13.5px; line-height: 1.5; }
+  .nextbatch { padding: 16px; text-align: left; }
+  .nextbatch .nb-ic { display: none; }
+  .dl { padding: 14px; gap: 2px 12px; }
+  .dl-ic { width: 40px; height: 40px; }
+  .dl-t b { font-size: 15.5px; }
+  .dl-t small { font-size: 13px; }
+  /* Visit */
+  .visit-txt h2 { font-size: 26px; }
+  .vpair { gap: 10px; max-width: 320px; }
+  .visit-form { padding: 18px 16px; }
+  .faq summary { font-size: 15px; }
+  .cbk { padding: 22px 16px; }
+  .cbk-form { padding: 16px; }
+}
