@@ -5,7 +5,19 @@ import { SEO, founderLd } from '../components/common/SEO';
 import { LANDINGS } from '../data/courses';
 import { PageHero, CtaBand } from '../components/common/Blocks';
 import { PHOTOS } from '../components/common/Visual';
-import { ACADEMY_INFO, INITIAL_FACULTY } from '../utils/constants';
+import { ACADEMY_INFO, INITIAL_FACULTY, VISITING_FACULTY } from '../utils/constants';
+
+const FacCard = ({ f }) => (
+  <article className="card fac">
+    <img src={f.image.replace('/images/faculty/', '/images/web/tc-')} alt={`${f.name}, ${f.specialization} teacher`} width="96" height="96" loading="lazy" decoding="async" />
+    <div>
+      <h2 className="h3">{f.name}</h2>
+      <div className="spec">{f.specialization}</div>
+      <small>{f.role} · {f.experience}</small>
+      <p>{f.bio}</p>
+    </div>
+  </article>
+);
 
 export const Faculty = () => (
   <PageLayout>
@@ -27,17 +39,12 @@ export const Faculty = () => (
           </div>
         </div>
         <div className="grid g3" style={{ marginTop: 16 }}>
-          {INITIAL_FACULTY.map(f => (
-            <article key={f.id} className="card fac">
-              <img src={f.image.replace('/images/faculty/', '/images/web/tc-')} alt={`${f.name}, ${f.specialization} teacher`} width="96" height="96" loading="lazy" decoding="async" />
-              <div>
-                <h2 className="h3">{f.name}</h2>
-                <div className="spec">{f.specialization}</div>
-                <small>{f.role} · {f.experience}</small>
-                <p>{f.bio}</p>
-              </div>
-            </article>
-          ))}
+          {INITIAL_FACULTY.map(f => <FacCard key={f.id} f={f} />)}
+        </div>
+        <h2 className="fac-sub">Visiting faculty</h2>
+        <p className="fac-sub-p">Senior teachers who take special classes at the academy.</p>
+        <div className="grid g3">
+          {VISITING_FACULTY.map(f => <FacCard key={f.id} f={f} />)}
         </div>
         <h2 className="h3" style={{ marginTop: 36, textAlign: 'center', fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 22 }}>Courses they teach</h2>
         <div className="chips" style={{ marginTop: 12, justifyContent: 'center' }}>

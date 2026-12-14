@@ -49,7 +49,7 @@ export const ACADEMY_INFO = {
     youtube: "https://www.youtube.com/@Saaraswath.Mysore",
     telegram: "https://t.me/saaraswath",
   },
-  mapsEmbed: "https://www.google.com/maps?q=Saaraswath+IAS+KAS+Academy,+Kuvempunagar,+Mysuru&output=embed",
+  mapsEmbed: "https://www.google.com/maps?q=Panchamantra+Road,+P+%26+T+Block,+Kuvempunagar,+Mysuru,+Karnataka+570023&z=17&output=embed",
   logoPath: getAssetUrl("/images/logo/academy-logo.webp"),
   logoTight: getAssetUrl("/images/logo/academy-logo-120.webp"), // 5 KB, 120px tall (shown at 44px); full file: academy-logo-tight.webp
   founderPhoto: getAssetUrl("/images/founder/dr-vasanth-kumar.webp"),
@@ -159,6 +159,16 @@ export const INITIAL_COURSES = [
 
 export const INITIAL_FACULTY = [
   {
+    id: "f8",
+    name: "Sri Narasimha Murthy",
+    role: "Mentor and Coordinator",
+    lead: "Mentor & Coordinator",
+    specialization: "Modern History and Polity",
+    experience: "11+ Years Mentoring",
+    bio: "Mentor and coordinator at the academy. Connects historical institutional developments directly with contemporary governance.",
+    image: getAssetUrl("/images/faculty/sri-narasimha-murthy.webp")
+  },
+  {
     id: "f1",
     name: "Dr. Krishna Kumar",
     role: "Senior Resource Person",
@@ -222,15 +232,6 @@ export const INITIAL_FACULTY = [
     image: getAssetUrl("/images/faculty/sri-kumar.webp")
   },
   {
-    id: "f8",
-    name: "Sri Narasimha Murthy",
-    role: "Resource Person",
-    specialization: "Modern History and Polity",
-    experience: "11+ Years Mentoring",
-    bio: "Connects historical institutional developments directly with contemporary governance.",
-    image: getAssetUrl("/images/faculty/sri-narasimha-murthy.webp")
-  },
-  {
     id: "f9",
     name: "Sri Pratheeksha",
     role: "Resource Person",
@@ -247,6 +248,41 @@ export const INITIAL_FACULTY = [
     experience: "15+ Years Mentoring",
     bio: "Teaches CSAT aptitude, quantitative analysis, data interpretation, and analytical logic.",
     image: getAssetUrl("/images/faculty/prof-g-chandrashekaran.webp")
+  }
+];
+
+// Visiting faculty (shown in the Home teacher row with a "Visiting" tag, and in their own section on /faculty).
+export const VISITING_FACULTY = [
+  {
+    id: "v1",
+    name: "Sri Hariprasad",
+    role: "Visiting Faculty",
+    specialization: "Science & Technology, Current Affairs",
+    experience: "26 Years of Experience",
+    bio: "Visiting faculty for Science and Technology and Current Affairs, with 26 years of teaching experience.",
+    image: getAssetUrl("/images/faculty/sri-hariprasad.webp"),
+    visiting: true
+  },
+  {
+    id: "v2",
+    name: "Smt Gayathri",
+    role: "Visiting Faculty",
+    specialization: "Indian Polity, Economy and Communication",
+    experience: "35 Years of Experience",
+    bio: "Visiting faculty for Indian Polity, Economy and Communication, with 35 years of teaching experience.",
+    image: getAssetUrl("/images/faculty/smt-gayathri.webp"),
+    visiting: true
+  },
+  {
+    id: "v3",
+    name: "Sri Mahanthesh G J",
+    role: "Visiting Faculty",
+    specialization: "General Science",
+    experience: "10 Years of Experience",
+    qual: "M.Sc, B.Ed, KSET",
+    bio: "M.Sc, B.Ed, KSET. Visiting faculty for General Science, with 10 years of teaching experience.",
+    image: getAssetUrl("/images/faculty/sri-mahanthesh-g-j.webp"),
+    visiting: true
   }
 ];
 

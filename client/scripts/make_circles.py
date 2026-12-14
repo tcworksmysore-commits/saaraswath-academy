@@ -1,4 +1,4 @@
-"""Make 320px face-centred square crops for the Home teacher circles: public/images/web/tc-<name>.webp.
+﻿"""Make 320px face-centred square crops for the Home teacher circles: public/images/web/tc-<name>.webp.
 Usage (from client/): python scripts/make_circles.py [contact_sheet.jpg]
 Crop = square of side S*width centred at (CX*width, CY*height); tune per photo in FIX after looking at the sheet."""
 import glob, os, sys
@@ -9,6 +9,8 @@ DEFAULT = (0.5, 0.36, 0.86)  # cx, cy, side (fractions)
 FIX = {
     'sri-akash.webp': (0.5, 0.5, 1.0), 'sri-rachana.webp': (0.5, 0.5, 1.0), 'sri-sandhya-g-s.webp': (0.5, 0.45, 1.0),
     'sri-raghu-m-raj.webp': (0.505, 0.325, 0.5), 'sri-ashwini.webp': (0.5, 0.33, 0.76),
+    'sri-hariprasad.webp': (0.555, 0.45, 0.58), 'sri-mahanthesh-g-j.webp': (0.515, 0.26, 0.56),
+    'smt-gayathri.webp': (0.44, 0.37, 0.5),
 }
 done = []
 for p in sorted(glob.glob(f'{SRC}/*.webp')):
