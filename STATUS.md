@@ -187,6 +187,23 @@ no Search Console code yet, no GBP link/hours (never guess hours), Kannada phras
 - User to-dos for SEO: verify Search Console (HTML tag) and submit sitemap.xml; create/claim the Google Business Profile with the
   same NAP and link the site; then send the GBP link + real hours to add to the schema.
 
+## Phase 6 done (2026-12-14, commits 85a6d85, 750eecf, 21aa2ef)
+- **Visiting faculty** (`VISITING_FACULTY` in constants.js): Sri Hariprasad (26 yrs, S&T + Current Affairs), Smt Gayathri (35 yrs,
+  Polity, Economy, Communication), Sri Mahanthesh G J (M.Sc, B.Ed, KSET; 10 yrs, General Science). Photos = user-supplied edits
+  (Downloads "Warm Portrait with Yellow Shirt.png", "Elegant Blue Saree Portrait.png") cut out to white bg with rembg (isnet-general-use).
+  Shown in the Home teacher row (tag "Visiting faculty") and a "Visiting faculty" section on /faculty.
+- Sri Narasimha Murthy first in INITIAL_FACULTY (= second after the founder), role "Mentor and Coordinator" (`lead` tag in the row).
+- `LoopRow` (Visual.jsx): endless gliding row (items rendered twice, scroll wraps), pauses on hover/touch, swipe/drag/arrows.
+  Used for Home teachers and Home results (`ResultsStrip loop`).
+- Hero chip "Mentorship by Dr. Vasanth Kumar N and team"; header logo 58px / name 23px (phone button hidden < 1340px so the menu fits);
+  floating "Home" button (bottom-left) on course landings; form: name letters only, phone digits only.
+- Contact: "Follow us" centred; `.soc a` padding fix (icons were pushed off-centre); map embed now points at the address (the old
+  query showed Google's "Sri Saaraswath Library" listing).
+- Articles: 5 PIB-based current-affairs posts (107th Amendment/delimitation, HDI 0.700, BBNJ, Sagarmala 2.0, early-Dec roundup) +
+  4 guides (using PIB, answer writing, timetable, newspaper). pib.gov.in blocks bots: read it in Chrome (PressReleasePage.aspx?PRID=...).
+  Markdown.jsx now supports `1.` lists and `*italic*`.
+- Idea for later: a monthly current-affairs post from PIB Backgrounders (same format) keeps the articles fresh for Google.
+
 ## Older phase 2 notes
 - Inner pages (UPSC, KAS, About, Courses, Faculty, Achievements, Gallery, Admissions) still use the older dark-hero inline-style design; restyle to site.css.
 - /study-materials page (unlinked now) lists "official question papers" that all download the brochure, with made-up download counts: fix or remove.
